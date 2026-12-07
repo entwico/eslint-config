@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { DEFAULT_IGNORES } from './files.js';
 import { astro } from './presets/astro.js';
 import { base } from './presets/base.js';
+import { contello } from './presets/contello.js';
 import { type CssOptions, css } from './presets/css.js';
 import { type ImportsOptions, imports } from './presets/imports.js';
 import { react } from './presets/react.js';
@@ -27,6 +28,9 @@ export type DefineConfigOptions = {
 
   /** Enable Astro rules. Auto-detects `@astroscope/i18n` and `@astroscope/wormhole` for their rule sets. */
   astro?: boolean | { i18n?: boolean | { ignoreAttributes?: string[] }; wormhole?: boolean } | undefined;
+
+  /** Enable the rules for Contello content, such as the rich text emptiness check. */
+  contello?: boolean | undefined;
 
   /** Enable Tailwind rules. */
   tailwind?: TailwindOptions | undefined;
@@ -86,6 +90,7 @@ export async function defineConfig(options: DefineConfigOptions): Promise<FlatCo
     root,
     react: enableReact = false,
     astro: enableAstro = false,
+    contello: enableContello = false,
     tailwind: tailwindOptions,
     css: enableCss = tailwindOptions !== undefined,
     imports: importsOptions,
@@ -139,6 +144,7 @@ export async function defineConfig(options: DefineConfigOptions): Promise<FlatCo
 
       ...astroBlocks,
       ...reactBlocks,
+      ...(enableContello ? contello() : []),
       ...tailwindBlocks,
       ...cssBlocks,
 

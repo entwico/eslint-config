@@ -1,5 +1,6 @@
 import { astroNoClassList } from './rules/astro-no-class-list.js';
 import { astroPreferEarlyReturn } from './rules/astro-prefer-early-return.js';
+import { contelloRichTextEmpty } from './rules/contello-rich-text-empty.js';
 import { noBidiCharacters } from './rules/no-bidi-characters.js';
 import { noInlineStyle } from './rules/no-inline-style.js';
 import { noReexport } from './rules/no-reexport.js';
@@ -14,7 +15,7 @@ import { tailwindPreferReference } from './rules/tailwind-prefer-reference.js';
  * The `@entwico` plugin holding this package's local rules.
  *
  * Shared as a single object: flat config rejects the same plugin name being
- * defined twice with different objects, and it is registered by two presets.
+ * defined twice with different objects, and it is registered by several presets.
  */
 export const entwicoPlugin = {
   rules: {
@@ -22,6 +23,7 @@ export const entwicoPlugin = {
     'no-bidi-characters': noBidiCharacters,
     'astro-no-class-list': astroNoClassList,
     'astro-prefer-early-return': astroPreferEarlyReturn,
+    'contello-rich-text-empty': contelloRichTextEmpty,
     'no-inline-style': noInlineStyle,
     'no-reexport': noReexport,
     'no-style-tag': noStyleTag,
