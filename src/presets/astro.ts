@@ -96,6 +96,13 @@ export async function astro(options: AstroOptions = {}): Promise<FlatConfigArray
   const configs: FlatConfigArray = [
     ...withForkedAstroParser(eslintPluginAstro.configs.recommended),
 
+    // the plugin picks this processor only when the project itself can resolve a typescript parser;
+    // without it `<script>` blocks are linted as javascript and generics read as comparisons
+    {
+      files: ['**/*.astro'],
+      processor: 'astro/client-side-ts',
+    },
+
     // wrapper around eslint-plugin-jsx-a11y-x
     {
       plugins: { 'jsx-a11y': a11y.plugin },

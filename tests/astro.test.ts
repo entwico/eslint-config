@@ -17,6 +17,13 @@ describe('astro preset', () => {
     expect(block, 'expected an .astro-scoped block disabling unicorn/prefer-module').toBeDefined();
   });
 
+  it('lints `<script>` blocks as typescript whatever the project can resolve', async () => {
+    const config = await astro();
+    const processors = config.flatMap((entry) => entry.processor ?? []);
+
+    expect(processors.at(-1)).toBe('astro/client-side-ts');
+  });
+
   const findParserBlock = (config: Awaited<ReturnType<typeof astro>>) =>
     config.find((entry) => {
       const lo = entry.languageOptions;
