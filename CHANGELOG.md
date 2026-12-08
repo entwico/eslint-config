@@ -1,5 +1,15 @@
 # @entwico/eslint-config
 
+## 8.1.0
+
+### Minor Changes
+
+- 2636c1c: `contello` option enabling `@entwico/contello-rich-text-empty`, which requires `isRichTextDocumentEmpty` for emptiness checks on a rich text document
+
+### Patch Changes
+
+- 2e1cefa: `<script>` blocks of `.astro` files are linted as TypeScript in projects that do not depend on a TypeScript parser themselves
+
 ## 8.0.1
 
 ### Patch Changes
