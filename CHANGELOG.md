@@ -1,5 +1,11 @@
 # @entwico/eslint-config
 
+## 8.2.0
+
+### Minor Changes
+
+- 11c85f6: new `@entwico/no-class-interpolation` rule: a `class` / `className` built from a template literal or `+` is reported when `tailwind` is enabled — use `cn()` instead
+
 ## 8.1.0
 
 ### Minor Changes
