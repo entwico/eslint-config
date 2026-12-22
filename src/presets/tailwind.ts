@@ -74,6 +74,8 @@ export async function tailwind(options: TailwindOptions): Promise<FlatConfigArra
         // for keyframes, media queries and global resets
         '@entwico/no-style-tag': 'error',
         '@entwico/astro-no-class-list': 'error',
+        // 18 hits on corpusrank, paracelsus and ungerweine, all rewritable to cn()
+        '@entwico/no-class-interpolation': 'error',
       },
     },
   ];
